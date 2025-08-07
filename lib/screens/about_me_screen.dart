@@ -24,30 +24,28 @@ class _AboutMeScreenState extends State<AboutMeScreen> {
             Stack(
               alignment: Alignment.center,
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   radius: 50,
-                  backgroundColor: Colors.grey,
-                  child: Icon(Icons.person, size: 50),
+                  backgroundColor: Colors.grey[200],
+                  backgroundImage: _selectedAnimal != null
+                      ? AssetImage('assets/images/${_selectedAnimal?.toLowerCase()}.jpeg')
+                      : null,
+                  child: _selectedAnimal == null
+                      ? const Icon(Icons.person, size: 50, color: Colors.grey)
+                      : null,
                 ),
                 Positioned(
                   bottom: 0,
                   child: DropdownButton<String>(
                     value: _selectedAnimal,
-                    hint: const Text("Please choose an animal"),
+                    hint: const Text("Choose your spirit animal"),
                     items: const [
-                      DropdownMenuItem(
-                        value: "rabbit",
-                        child: Text("🐰 Rabbit"),
-                      ),
-                      DropdownMenuItem(value: "fox", child: Text("🦊 Fox")),
-                      DropdownMenuItem(
-                        value: "add",
-                        child: Text("➕ Add another animal"),
-                      ),
+                      DropdownMenuItem(value: "Bunny", child: Text("🐰 Bunny")),
+                      DropdownMenuItem(value: "Fox", child: Text("🦊 Fox")),
                     ],
-                    onChanged: (value) {
+                    onChanged: (String? newValue) {
                       setState(() {
-                        _selectedAnimal = value;
+                        _selectedAnimal = newValue;
                       });
                     },
                   ),

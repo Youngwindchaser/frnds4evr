@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frnds4evr/screens/about_me_screen.dart';
+import 'screens/day_1.dart';
+import 'screens/day_2.dart';
+import 'screens/day_3.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,13 +12,19 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Using a const userId for simplicity
+    const userId = 'user123';
+
     return MaterialApp(
       title: 'frnds4evr',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primarySwatch: Colors.pink,
-      ),
-      home: const AboutMeScreen(),
+      theme: ThemeData(primarySwatch: Colors.deepPurple),
+      // Add userId to initial screen
+      home: const Day1Screen(userId: userId),
+      // Add routes with userId
+      routes: {
+        '/day2': (_) => const Day2Screen(userId: userId),
+        '/day3': (_) => const Day3Screen(userId: userId),
+      },
     );
   }
 }
