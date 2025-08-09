@@ -18,12 +18,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'frnds4evr',
       theme: ThemeData(primarySwatch: Colors.deepPurple),
-      // Add userId to initial screen
-      home: const Day1Screen(userId: userId),
-      // Add routes with userId
+      // Pass userId normally (no need for const here)
+      home: Day1Screen(userId: userId),
       routes: {
-        '/day2': (_) => const Day2Screen(userId: userId),
-        '/day3': (_) => const Day3Screen(userId: userId),
+        '/day2': (_) => Day2Screen(userId: userId),
+        '/day3': (_) => Day3Screen(userId: userId),
       },
     );
   }
